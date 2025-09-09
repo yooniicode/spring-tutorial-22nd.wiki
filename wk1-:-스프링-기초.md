@@ -7,8 +7,8 @@
 - 일반적으로는 객체 선언 - 의존성 생성 - 기능 사용
 - new로 객체 생성하게 되면 생명주기 관리는 개발자의 역할이며, Mock 및 Test 객체를 주입하기 어려워짐.
 
-```
-@Restcontroller
+```java
+@RestController
 public class NoDIController {
     private HiService service = new HiserviceImpl();
 
@@ -30,7 +30,7 @@ public class NoDIController {
 - 결합 약해져서 가장 많이 쓰임
 - @RequiredArgsConstructor + final (lombok)으로 의존성 주입 가
 
-```
+```java
 @RestController
 public class DIController {
     MyService myService; 
@@ -50,17 +50,18 @@ public class DIController {
 2. 필드 객체 선언을 통한 의존성 주입
 - 의존성 변경 없이 유지하는 경우 적합
 
-```
+```java
 @Restcontroller
 public class DIController {
     
     @Autowired
     private MyService myService;
 }
+```
 
 3. setter 메서드를 통한 의존성 주입
-```
-@Restcontroller
+```java
+@RestController
 public class DIController {
     
     MyService myService;
