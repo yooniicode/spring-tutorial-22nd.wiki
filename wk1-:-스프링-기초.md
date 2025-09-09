@@ -80,6 +80,7 @@ public class DIController {
 - 핵심 기능; 비즈니스 로직 구현 과정에서 처리하려는 목적 기능
 
 단, 실제로는 핵심기능 사이에 로깅이나 트랜잭션 처리를 하게 됨.. 그게 부가기능
+
 🚀 비즈니스 로직에서 반복되는 부가 기능을 하나의 공통 로직으로 처리하도록 모듈화해 삽입하는 것 = AOP
 
 - target; 부가기능 부여 대상, aspect(관점)의 적용 대상
@@ -89,7 +90,7 @@ public class DIController {
 - pointcut; 부가 기능 적용 대상 정하는 방법, joinpoint의 상세 기능 정의
 - proxy; target에 들어오는 요청을 대신 받는 wrapping object, 타겟 실행전 전처리 + 후처리를 실행하도록 함
 
-```
+```java
 // Aspect class (횡단 관심사)
 @Aspect // AOP 클래스 
 @Component // 빈 등록
