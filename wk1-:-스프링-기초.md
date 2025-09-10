@@ -22,13 +22,14 @@ public class NoDIController {
 - IoC가 전제되면 사용할 객체를 생성하지 않고 생명주기 관리를 위임함(스프링 컨테이너 = IoC 컨테이너)
 - 제어의 역전을 통해 의존성 주입(DI), 관점 지향 프로그래밍(AOP)이 가능해짐
 - 스프링 컨테이너는 빈관리, 의존성 주입, 라이프사이클 관리, 설정 관리
-- IoC는 디자인 패턴
+- IoC는 설계 원칙(제어의 역전)이고, DI는 IoC를 구현하는 방식 중 하나
 
 ### DI(Dependency Injection)
 1. 생성자를 통한 의존성 주입
 - @Autowired로 주입, 4.3 이후 버전은 생략 가능
 - 결합 약해져서 가장 많이 쓰임
-- @RequiredArgsConstructor + final (lombok)으로 의존성 주입 가
+- @RequiredArgsConstructor + final (lombok)으로 의존성 주입 가능
+- 테스트 용이성, 불변성 보장
 
 ```java
 @RestController
@@ -90,6 +91,30 @@ public class DIController {
 - pointcut; 부가 기능 적용 대상 정하는 방법, joinpoint의 상세 기능 정의
 - proxy; target에 들어오는 요청을 대신 받는 wrapping object, 타겟 실행전 전처리 + 후처리를 실행하도록 함
 
+Proxy = 대리 객체, 클라이언트가 실제 객체(Target)를 직접 호출하는 대신, 프록시 객체를 통해 요청을 전달
+- 프록시 객체가 핵심 로직 전/후에 부가기능(Advice)을 실행; 즉, 부가기능(로깅, 트랜잭션, 보안 등)을 핵심 로직에 직접 섞지 않고, 대리 객체를 통해 투명하게 처리할 수 있게 함
+- JDK 동적 프록시 방식과 CGLIB 방식이 있음
+
+1. JDK 동적 프록시
+- 인터페이스 기반으로 프록시 생성
+- 장점: JVM 내장, 가볍고 안정적
+- 단점: 인터페이스가 없는 클래스는 적용 불가
+
+```java
+PaymentService proxy = (PaymentService) Proxy.newProxyInstance(
+    PaymentService.class.getClassLoader(),
+    new Class[]{PaymentService.class},
+    new MyInvocationHandler(target)
+);
+```
+
+2) CGLIB 프록시 
+- 클래스 상속 기반으로 프록시 생성
+- 인터페이스 없어도 가능, 런타임에 Target 클래스를 상속받아 Proxy 생성
+- 단점: final 클래스/메서드에는 적용 불가, 상대적으로 무거움
+- Spring AOP는 인터페이스가 있으면 JDK 동적 프록시, 없으면 CGLIB를 사용하여 Proxy를 생성
+
+
 ```java
 // Aspect class (횡단 관심사)
 @Aspect // AOP 클래스 
@@ -107,6 +132,8 @@ public class MemberLogging {
 
 ### PSA (Portable Service Abstraction)
 - 환경의 변화와 관계 없이 일관된 방식(하나의 추상화)으로 여러 서비스를 묶어둔 것
+Spring에서는 JDBC, JPA, Hibernate 등 DB 접근 구현체를 바꿔도 @Transactional 등의 동일 방식 사용 가능
+
 - 서비스 추상화를 통해 비즈니스 로직을 수정하지 않고 여러 서비스를 교체할 수 있도록 하는 것
 ⭐ 구현 기술이 달라도 동일한 방식으로 사용 가능하도록 함
 
