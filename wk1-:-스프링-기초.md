@@ -105,4 +105,52 @@ public class MemberLogging {
 }
 ```
 
-# 내일 이어서 쓰겠슨
+## PSA (Portable Service Abstraction)
+- 환경의 변화와 관계 없이 일관된 방식(하나의 추상화)으로 여러 서비스를 묶어둔 것
+- 서비스 추상화를 통해 비즈니스 로직을 수정하지 않고 여러 서비스를 교체할 수 있도록 하는 것
+⭐ 구현 기술이 달라도 동일한 방식으로 사용 가능하도록 함
+
+- 일반적으로는 HttpServlet을 상속받아서 오버라이딩하여 사용해야 하나, Spring Web MVC에서는 @Controller를 사용하여 요청을 매핑할 수 있음.
+- MVC에서 톰캣이 아닌 다른 서버(spring-boot-starter-webflux를 통해 netty 기반의 실행)도 가능함.
+
+- DriverManager에서 getConnection을 통해서 트랜잭션 statement 처리를 하지 않아도(setAutoCommit(false), rollback(), commit()을 통해 구현) @Transactional을 통해서 트랜잭션을 수행할 수 있음. DB의 종류에 구애받지 않음(JDBC, JPA, Hibernate 등)
+
+## 스프링부트
+- 자바 엔터프라이즈 에디션을 경량화하려고 시작되었음. 시작 시 설정을 줄여줌
+- WAS: 톰캣 내장
+- 라이브러리 관리: 빌드 구성을 위한 스타터(spring-boot-starter-web 등) 종속성, 버전 관리
+- 자동 구성: 빈을 자동 등록, 공통으로 필요한 애플리케이션 기능을 구성
+@EnableAutoConfiguration → 조건에 따라 적절한 빈을 등록해줌
+ex. spring-boot-starter-web을 추가하면 DispatcherServlet, Jackson, Tomcat 자동 등록하여 직접 @Bean 정의하지 않아도 기본적인 환경이 준비됨
+
+- 외부 설정: 환경에 따라 달라져야 하는 설정의 공통화 (properties, yml)
+- 프로덕션 준비: 메트릭, 상태 확인 기능 제공(actuator 말하는 것 같음)
+
+@SpringBootApplication
+- @Configuration : 설정 파일 역할
+- @EnableAutoConfiguration : 자동 설정 수행
+- @ComponentScan : 같은 패키지 및 하위 패키지를 스캔하여 빈 자동 등록
+
+
+***
+
+### Spring Bean, 라이프사이클, Bean Scope
+- 어노테이션
+- 어노테이션의 구현
+
+- 어노테이션을 통한 빈 등록시의 과정
+
+- @ComponentScan 등을 사용하여 컴포넌트를 찾는 과정
+
+- 하나의 interface를 구현한 service가 여러개일때, 어떻게 주입해야 하는가
+
+### Spring MVC
+- MVC 패턴과 Spring MVC의 차이
+- Servlet
+- 웹 요청의 처리 방식
+
+- 톰캣
+- WAS
+
+- Dispatcher Servlet
+- Dispatcher Servlet의 동작 과정
