@@ -137,9 +137,33 @@ ex. spring-boot-starter-web을 추가하면 DispatcherServlet, Jackson, Tomcat �
 ### Spring Bean, 라이프사이클, Bean Scope
 - 어노테이션
 ; 메타데이터의 일종으로, @를 붙여서 클래스, 메서드, 필드에 메타데이터를 추가하여 원하는 동작을 수행시킬 수 있다.
+[🚀 Annotation 정리](https://github.com/yooniicode/spring-tutorial-22nd/wiki/%F0%9F%9A%80-Annotation-%EC%A0%95%EB%A6%AC)
 
 
 - 어노테이션의 구현
+* 서비스단에서 validation하는 것이 아닌 어노테이션으로 검증할 수 있다.
+
+1. implementation 'org.springframework.boot:spring-boot-starter-validation'을 추가하고
+2. validation/annotation 안에 ExistCategories를 만든다면
+```java
+@Documented
+@Constraint(validatedBy = CategoriesExistValidator.class)
+@Target( { ElementType.METHOD, ElementType.FIELD, ElementType.PARAMETER })
+@Retention(RetentionPolicy.RUNTIME)
+public @interface ExistCategories {
+
+    String message() default "해당하는 카테고리가 존재하지 않습니다.";
+    Class<?>[] groups() default {};
+    Class<? extends Payload>[] payload() default {};
+}
+```
+
+* @interface는 자동으로 Annotation 클래스를 상속(확장)한다.
+* 내부의 메소드들은 abstract 키워드가 붙는다. 
+* 어노테이션 인터페이스는 extends 불가하며, 어노테이션 타입 선언은 제네릭일 수 없다. 메소드는 매개변수를 가질 수 없다. 메소드는 타입 매개변수를 가질 수 없다. 메소드 선언은 throws 절을 가질 수 없다.
+* 제네릭 사용 불가 이유; 어노테이션은 컴파일 시점에 상수 값으로 평가되는 메타데이터이기 때문, 
+제네릭은 타입 매개변수가 런타임에는 사라지므로(Type Erasure) 어노테이션 속성으로 사용 불가하다. 즉, 제네릭처럼 동적인 타입은 런타임 시 정보가 사라지므로 상수 값으로만 평가되는 어노테이션 속성과 맞지 않음
+* throws 불가한 이유; 런타임 예외 처리를 전제로 하지 않고 상수 값을 가진 단순 메타데이터이기 때문이다. 값 할당이 컴파일 시점에서 결정되므로, 예외를 던질 필요가 없고, 던지면 어노테이션 처리 방식이 복잡해짐
 
 - 어노테이션을 통한 빈 등록시의 과정
 
