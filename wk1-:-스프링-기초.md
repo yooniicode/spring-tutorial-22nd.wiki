@@ -105,7 +105,7 @@ public class MemberLogging {
 }
 ```
 
-## PSA (Portable Service Abstraction)
+### PSA (Portable Service Abstraction)
 - 환경의 변화와 관계 없이 일관된 방식(하나의 추상화)으로 여러 서비스를 묶어둔 것
 - 서비스 추상화를 통해 비즈니스 로직을 수정하지 않고 여러 서비스를 교체할 수 있도록 하는 것
 ⭐ 구현 기술이 달라도 동일한 방식으로 사용 가능하도록 함
@@ -136,6 +136,9 @@ ex. spring-boot-starter-web을 추가하면 DispatcherServlet, Jackson, Tomcat �
 
 ### Spring Bean, 라이프사이클, Bean Scope
 - 어노테이션
+; 메타데이터의 일종으로, @를 붙여서 클래스, 메서드, 필드에 메타데이터를 추가하여 원하는 동작을 수행시킬 수 있다.
+
+
 - 어노테이션의 구현
 
 - 어노테이션을 통한 빈 등록시의 과정
